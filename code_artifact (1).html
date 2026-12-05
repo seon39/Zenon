@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>제논·유제 주요 사건 연표</title>
+  <!-- Pretendard 웹폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind 다크모드 클래스 기반 설정
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: text;
+    }
+
+    /* 타임라인 수직 연결선 */
+    .timeline-row {
+      position: relative;
+    }
+    .timeline-row:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 5px; /* 원형 점(12px)의 정중앙 */
+      top: 18px;
+      bottom: -6px;
+      width: 1.5px;
+      background-color: #e5e7eb;
+      transition: background-color 0.2s ease;
+    }
+    html.dark .timeline-row:not(:last-child)::before {
+      background-color: #27272a;
+    }
+
+    /* 깔끔한 원형 점 */
+    .timeline-dot {
+      position: relative;
+      z-index: 10;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      border: 2.5px solid #3f3f46;
+      margin-top: 4px;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    html.dark .timeline-dot {
+      background-color: #18181b;
+      border-color: #a1a1aa;
+    }
+    .timeline-row:hover .timeline-dot {
+      transform: scale(1.18);
+      border-color: #18181b;
+    }
+    html.dark .timeline-row:hover .timeline-dot {
+      border-color: #f4f4f5;
+    }
+  </style>
+</head>
+<body class="bg-white dark:bg-[#121214] text-zinc-900 dark:text-zinc-100 transition-colors duration-200 min-h-screen">
+
+  <!-- 우측 상단 미니멀 컨트롤 (다크모드 토글 + 전체 복사) -->
+  <div class="max-w-[640px] mx-auto px-5 sm:px-6 pt-6 sm:pt-8 flex items-center justify-end gap-2">
+    <button
+      id="themeToggleBtn"
+      type="button"
+      aria-label="테마 전환"
+      class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800/80 transition cursor-pointer"
+      title="라이트/다크 모드 전환"
+    >
+      <!-- 라이트 모드일 때 달 아이콘 -->
+      <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <!-- 다크 모드일 때 해 아이콘 -->
+      <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5"></circle>
+        <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+      </svg>
+    </button>
+
+    <button
+      id="copyAllBtn"
+      type="button"
+      class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-600 hover:text-zinc-900 bg-zinc-100/80 hover:bg-zinc-200/70 dark:text-zinc-300 dark:hover:text-white dark:bg-zinc-800/80 dark:hover:bg-zinc-700/80 transition cursor-pointer"
+    >
+      <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <span id="copyBtnText">전체 복사</span>
+    </button>
+  </div>
+
+  <!-- 메인 콘텐츠 (좁고 정갈한 중앙 정렬) -->
+  <main class="max-w-[640px] mx-auto px-5 sm:px-6 pt-3 pb-20">
+    <p class="text-[15px] text-zinc-700 dark:text-zinc-300 mb-7 leading-relaxed">
+      제논과 유제, 그리고 {user}를 중심으로 한 주요 사건 연표입니다.
+    </p>
+
+    <!-- 수직 원형 타임라인 리스트 -->
+    <div id="timelineList" class="space-y-0">
+      <!-- JS로 20개 항목 렌더링 -->
+    </div>
+  </main>
+
+  <!-- 복사 완료 토스트 알림 -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200"
+  >
+    <div class="px-4 py-2 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium shadow-md">
+      연표 전체 텍스트가 복사되었습니다.
+    </div>
+  </div>
+
+  <script>
+    // 20개 사건 연표 원본 데이터
+    const EVENTS = [
+      { date: '455.12.28', title: '제논 출생', desc: '제논 탄생.' },
+      { date: '458.05.02', title: '유제 출생', desc: '빈곤한 소작농 가정에서 유제 탄생.' },
+      { date: '470', title: '제논 황태자 책봉', desc: '제논이 황태자로 책봉됨.' },
+      { date: '470.12', title: '유제의 도주', desc: '부친에게 저항하던 중 우발적으로 살해한 뒤 도주함.' },
+      { date: '471.01', title: '뒷골목 조직 편입', desc: '도주 끝에 뒷골목 조직에 들어감.' },
+      { date: '471.12', title: '백작가 입성', desc: '조직이 검거된 이후 백작가의 하인으로 들어감.' },
+      { date: '472.03', title: '{user}와의 첫 조우', desc: '백작가 하인 신분으로 {user}와 처음 마주침. 강렬한 동경을 품고 하인 이상의 존재가 되기를 갈망하기 시작함.' },
+      { date: '472.03 — 472.04', title: '자발적 시중', desc: '{user}의 곁을 맴돌며 자발적으로 시중을 듦.' },
+      { date: '472.04', title: '검술 입문 간청', desc: '기사단장 윈스턴에게 검술을 가르쳐 달라고 간청하기 시작함.' },
+      { date: '472.05', title: '기사생도 입문', desc: '기사생도로 입문하며 압도적인 검술 재능을 드러내기 시작함.' },
+      { date: '473', title: '일반 기사 압도', desc: '실력이 급성장하여 일반 기사들을 압도하기 시작함.' },
+      { date: '474', title: '백작가 최강 반열', desc: '단장 윈스턴을 제외하면 백작가 내 최강자로 성장함.' },
+      { date: '475.05', title: "기사 서임 및 '검성' 등극", desc: '전력을 다한 윈스턴을 격파함. 백작가 기사들 사이에서 최초로 ‘검성’이라는 별칭을 얻고 정식 기사로 서임됨.' },
+      { date: '475.05', title: '{user}를 향한 맹세', desc: '{user}에게 레이디가 되어달라 청하며, {user}를 수호하고 섬기는 것을 최우선 소명으로 삼음.' },
+      { date: '475.06 — 481', title: '무패의 행보', desc: '영지전, 국경분쟁, 검술제 등에서 활약하며 무패의 기록과 함께 명성을 쌓음.' },
+      { date: '482.12', title: '루인-칼레온 전쟁 발발', desc: '전쟁이 발발하여 제논은 총사령관으로 참전하고, 유제 역시 출정함.' },
+      { date: '482 — 487', title: '제국제일검 등극과 전우애', desc: '막대한 무공을 세우며 제국제일검으로 자리 잡음. 제논과 깊은 신뢰를 쌓아 전우 관계가 됨.' },
+      { date: '486', title: '은사 윈스턴 별세', desc: '유제가 출정한 사이 스승 윈스턴이 병사함.' },
+      { date: '487.06.30', title: '황후 서거 및 국상 선포', desc: '황후가 서거하여 1년간의 국상이 시작됨.' },
+      { date: '487.11', title: '황태자비 후보 천거', desc: '종전 직전 칼레온의 강화 사절이 파견됨. 유제는 자신의 승작 예정 사실을 인지한 뒤 제논에게 {user}를 황태자비 후보로 천거함 ({user}는 이 사실을 알지 못함).' }
+    ];
+
+    const timelineList = document.getElementById('timelineList');
+    const copyAllBtn = document.getElementById('copyAllBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    // 타임라인 렌더링 (채팅 UI의 원형 노드 + 수직 선 스타일)
+    timelineList.innerHTML = EVENTS.map((ev) => `
+      <div class="timeline-row flex items-start gap-4 pb-6 last:pb-0">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="flex-1 min-w-0">
+          <div class="text-xs font-medium text-zinc-500 dark:text-zinc-400 tracking-tight mb-0.5">
+            ${ev.date}
+          </div>
+          <h2 class="text-[15px] sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 leading-snug mb-1">
+            ${ev.title}
+          </h2>
+          <p class="text-[14px] sm:text-[15px] text-zinc-600 dark:text-zinc-300 leading-relaxed break-keep">
+            ${ev.desc}
+          </p>
+        </div>
+      </div>
+    `).join('');
+
+    // 토스트 알림 표시
+    function showToast() {
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    // 전체 복사 기능 (execCommand 사용)
+    copyAllBtn.addEventListener('click', () => {
+      const formattedText = EVENTS.map(ev => `● ${ev.date}\n${ev.title}\n${ev.desc}`).join('\n\n');
+      const textarea = document.createElement('textarea');
+      textarea.value = formattedText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        const success = document.execCommand('copy');
+        if (success) {
+          copyBtnText.textContent = '복사됨';
+          showToast();
+          setTimeout(() => {
+            copyBtnText.textContent = '전체 복사';
+          }, 2000);
+        }
+      } catch (e) {
+        // 복사 실패 시 무시 (직접 드래그 가능)
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    });
+
+    // 라이트/다크 모드 전환 (기본값: 화이트 배경)
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>

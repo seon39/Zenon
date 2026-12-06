@@ -17,7 +17,7 @@
   player.innerHTML = `<audio id="guide-bgm" loop preload="none"></audio><button type="button" id="bgm-toggle" aria-pressed="false">♫ BGM OFF</button><button type="button" id="bgm-loop" aria-pressed="true" title="반복 재생">↻ 반복 ON</button>`;
   document.body.append(player);
   const audio = player.querySelector('audio');
-  audio.src = new URL('bgm.mp3', root).href;
+  audio.src = new URL('bgm.ogg', root).href;
   audio.volume = .3;
   const toggle = player.querySelector('#bgm-toggle');
   const repeat = player.querySelector('#bgm-loop');

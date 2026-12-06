@@ -30,7 +30,7 @@
   audio.addEventListener('ended',sync);
   toggle.addEventListener('click',async()=>{
     if(!audio.paused){audio.pause();return;}
-    try{await audio.play();}catch(e){alert('음악을 재생할 수 없습니다. music/bgm.mp3 파일과 경로를 확인해 주세요.');}
+    try{await audio.play();}catch(e){alert('음악을 재생할 수 없습니다. bgm.ogg 파일과 경로를 확인해 주세요.');}
     sync();
   });
   repeat.addEventListener('click',()=>{
